@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Congratulations, Bestie!</title>
+<style>
+:root{--bg:#fff3f8;--card:#ffffff;--accent:#8b3b7e;--muted:#666}
+*{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+body{margin:0;background:linear-gradient(180deg,#fff7fb,#fff3f8);color:#222}
+.centered{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,0.08);max-width:760px;width:100%}
+h1,h2{margin:0 0 8px 0}
+input[type=text]{width:100%;padding:12px;border-radius:10px;border:2px solid #ffd6e0;font-size:16px}
+button{background:var(--accent);color:white;padding:10px 14px;border:none;border-radius:10px;cursor:pointer;margin-top:12px}
+.hidden{display:none}
+header.hero{padding:36px 12px;text-align:center}
+header.hero h1{font-family:'Brush Script MT', cursive;font-size:34px;color:var(--accent)}
+.container{max-width:980px;margin:16px auto;padding:12px}
+.card + .card{margin-top:14px}
+.lead{color:var(--muted);line-height:1.5}
+.letter{padding:12px;border-radius:10px;background:linear-gradient(90deg,#fff,#fff9fb)}
+.notes{list-style:none;padding:0;margin:0}
+.notes li{padding:10px;border-left:4px solid var(--accent);border-radius:8px;background:linear-gradient(90deg,#fff,#fff9f9);margin-bottom:8px}
+/* gallery */
+.upload-row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:14px}
+.frame{background:linear-gradient(180deg,#fff,#fff7fb);border-radius:12px;padding:6px;box-shadow:0 6px 18px rgba(0,0,0,0.06);position:relative;overflow:hidden;height:160px;display:flex;align-items:center;justify-content:center}
+.frame img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.frame .caption{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,0.9);padding:6px 8px;border-radius:999px;font-size:12px}
+footer{padding:18px;text-align:center;color:var(--muted)}
+/* audio / tracks */
+.track{margin-bottom:12px}
+/* video */
+.video-container {margin-top: 12px; background: #000; border-radius: 10px; overflow: hidden; display: flex; justify-content: center;}
+video {max-width: 100%; max-height: 400px; border-radius: 10px;}
+/* responsive small tweaks */
+@media (max-width:480px){.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+
+<main id="passwordScreen" class="centered">
+  <div class="card">
+    <h2>Enter the secret code</h2>
+    <p class="lead">Write the code your bestie gave you to open the surprise.</p>
+    <input id="secretInput" type="text" placeholder="Geli code-ka halkan">
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+      <button id="enterBtn">Enter</button>
+      <button id="hintBtn" style="background:#aaa">Show hint</button>
+    </div>
+    <p id="passMsg" style="color:#b00020;margin-top:10px"></p>
+  </div>
+</main>
+
+<div id="mainSite" class="hidden">
+  <header class="hero">
+    <h1>Welcome my bestie, enjoy your stay</h1>
+  </header>
+  
+  <section class="container">
+    <article class="card">
+      <h2>Step 3 — Congratulations</h2>
+      <p class="lead">Congratulations my bestie — Hoos ka akhri dhambaalka 🥳</p>
+    </article>
+
+    <article class="card">
+      <h2>Step 4 — Hanbalyo</h2>
+      <div class="letter" id="congratsLetter">
+        <p>💜 🖤 🩺 <strong>Congratulations, Bestie!</strong></p>
+        <p>I can’t even begin to tell you how proud I am of you! 💜✨ All your hard work, sleepless nights, and endless dedication have finally paid off. 🖤 You did it—you officially earned your medical degree and are now ready to make a real difference in the world. 🌌💖</p>
+        <p>Watching you chase your dreams, overcome challenges, and never give up has been truly inspiring. 💜🖤 You’ve shown what true determination and passion look like. Now it’s time to celebrate, shine, and step into this amazing new chapter of your life. 💐🌟</p>
+        <p>Remember, this is just the beginning. The lives you’ll touch, the hearts you’ll heal, and the smiles you’ll bring are endless. 💜🖤 Keep being the incredible, kind, and brilliant person you are, and never forget how far you’ve come. ✨🩺</p>
+        <p>Congratulations again, Dr.! 💜🖤 The world is lucky to have you! 🌌💐</p>
+        <p style="text-align:right;font-weight:bold;margin-top:10px">By Asma</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>Step 5 — Music for you 🎵</h2>
+      <p class="lead">Choose two songs from your device.</p>
+      <div class="track">
+        <p><strong>Hees 1:</strong></p>
+        <input id="audio1Input" type="file" accept="audio/*">
+        <div id="audio1Preview" style="margin-top:8px">
+          <audio controls id="audio1Player" src="audio/song1.mp3"></audio>
+        </div>
+      </div>
+      <div class="track">
+        <p><strong>Hees 2:</strong></p>
+        <input id="audio2Input" type="file" accept="audio/*">
+        <div id="audio2Preview" style="margin-top:8px">
+          <audio controls id="audio2Player" src="audio/song2.mp3"></audio>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>Step 6 — Note (Congrats dear)</h2>
+      <ul class="notes">
+        <li>Congratulations, Bestie! 💜🖤🩺 I can’t even begin to tell you how proud I am of you!</li>
+        <li>All your hard work, sleepless nights, and endless dedication have paid off — you did it!</li>
+        <li>Keep shining, Dr.! The world is lucky to have you. <strong>By Asma</strong></li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>Step 7 — Photo Gallery</h2>
+      <p class="lead">Upload up to 3 images to add to the gallery.</p>
+      <div class="upload-row">
+        <input id="imgUpload" type="file" accept="image/*" multiple>
+        <button id="clearGallery">Clear</button>
+      </div>
+      <div id="gallery" class="gallery">
+        <div class="frame"><img src="images/flower1.jpg" alt="flower"></div>
+        <div class="frame"><img src="images/flower2.jpg" alt="flower"></div>
+        <div class="frame"><img src="images/butterfly1.jpg" alt="butterfly"></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>Step 8 — Video Memory 🎥</h2>
+      <p class="lead">Upload a special video memory here.</p>
+      <div class="track">
+        <input id="videoInput" type="file" accept="video/*">
+        <div id="videoPreviewWrapper" class="video-container hidden">
+           <video controls id="videoPlayer"></video>
+        </div>
+      </div>
+    </article>
+
+  </section>
+  
+  <footer>
+    <p>Made with care by Asma 💜</p>
+  </footer>
+</div>
+
+<script>
+// --- Password logic ---
+(function(){
+  // UPDATED PASSWORD HERE
+  const secret = 'asma'; 
+  
+  const passScreen = document.getElementById('passwordScreen');
+  const mainSite = document.getElementById('mainSite');
+  const input = document.getElementById('secretInput');
+  const enterBtn = document.getElementById('enterBtn');
+  const hintBtn = document.getElementById('hintBtn');
+  const passMsg = document.getElementById('passMsg');
+
+  function tryPass(){
+    const val = input.value.trim().toLowerCase();
+    if(val === secret){
+      passScreen.classList.add('hidden');
+      mainSite.classList.remove('hidden');
+      const first = document.querySelector('#mainSite input, #mainSite button');
+      if(first) first.focus();
+    } else {
+      passMsg.textContent = 'Code khalad ah — mar kale isku day.';
+      setTimeout(()=> passMsg.textContent = '', 2500);
+    }
+  }
+
+  enterBtn.addEventListener('click', tryPass);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryPass(); });
+  hintBtn.addEventListener('click', ()=> alert('Hint: It\'s the name of your bestie.'));
+})();
+
+// --- Gallery upload preview ---
+(function(){
+  const imgUpload = document.getElementById('imgUpload');
+  const gallery = document.getElementById('gallery');
+  const clearBtn = document.getElementById('clearGallery');
+
+  imgUpload.addEventListener('change', (e) => {
+    while(gallery.children.length > 3) gallery.removeChild(gallery.lastChild);
+    const files = Array.from(e.target.files).slice(0,3);
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const div = document.createElement('div');
+        div.className = 'frame';
+        div.innerHTML = <img src="${ev.target.result}" alt="photo">;
+        gallery.appendChild(div);
+      };
+      reader.readAsDataURL(file);
+    });
+  });
+
+  clearBtn.addEventListener('click', () => {
+    while(gallery.children.length > 3) gallery.removeChild(gallery.lastChild);
+    imgUpload.value = '';
+  });
+})();
+
+// --- Audio previews ---
+(function(){
+  const a1in = document.getElementById('audio1Input');
+  const a2in = document.getElementById('audio2Input');
+  const a1player = document.getElementById('audio1Player');
+  const a2player = document.getElementById('audio2Player');
+
+  a1in.addEventListener('change', (e)=>{
+    const f = e.target.files;
+    if(!f || f.length === 0) return;
+    const url = URL.createObjectURL(f[0]);
+    a1player.src = url;
+    a1player.load();
+  });
+
+  a2in.addEventListener('change', (e)=>{
+    const f = e.target.files;
+    if(!f || f.length === 0) return;
+    const url = URL.createObjectURL(f[0]);
+    a2player.src = url;
+    a2player.load();
+  });
+})();
+
+// --- Video preview (NEW) ---
+(function(){
+  const vIn = document.getElementById('videoInput');
+  const vPlayer = document.getElementById('videoPlayer');
+  const vWrapper = document.getElementById('videoPreviewWrapper');
+
+  vIn.addEventListener('change', (e)=>{
+    const f = e.target.files;
+    if(!f || f.length === 0) return;
+    const url = URL.createObjectURL(f[0]);
+    vPlayer.src = url;
+    vWrapper.classList.remove('hidden');
+    vPlayer.load();
+  });
+})();
+
+// --- Accessibility focus ---
+(function(){
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Tab') document.body.classList.add('show-focus');
+  });
+})();
+</script>
+</body>
+</html>
